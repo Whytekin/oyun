@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Mini Oyun 🎮</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+#alan {
+    width: 300px;
+    height: 300px;
+    background: #222;
+    margin: 40px auto;
+    position: relative;
+    border-radius: 10px;
+}
+
+#kutu {
+    width: 80px;
+    height: 80px;
+    background: red;
+    position: absolute;
+    top: 110px;
+    left: 110px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+#skor {
+    font-size: 22px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Refleks Oyunu</h1>
+
+<div id="alan">
+    <div id="kutu"></div>
+</div>
+
+<div id="skor">Skor: 0</div>
+
+<script>
+let skor = 0;
+
+let kutu = document.getElementById("kutu");
+let skorText = document.getElementById("skor");
+
+function hareketEt() {
+    let x = Math.random() * 220;
+    let y = Math.random() * 220;
+
+    kutu.style.left = x + "px";
+    kutu.style.top = y + "px";
+
+    kutu.style.background = "red";
+
+    setTimeout(() => {
+        kutu.style.background = "green";
+    }, 600);
+}
+
+kutu.onclick = function() {
+    if (kutu.style.background === "green") {
+        skor++;
+    } else {
+        skor--;
+    }
+
+    skorText.innerText = "Skor: " + skor;
+
+    hareketEt();
+};
+
+hareketEt();
+</script>
+
+</body>
+</html>
